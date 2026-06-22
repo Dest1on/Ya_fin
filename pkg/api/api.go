@@ -2,7 +2,9 @@ package api
 
 import "net/http"
 
-func Init(mux *http.ServeMux) {
+func Init(mux *http.ServeMux, password string) {
+	authPassword = password
+
 	mux.HandleFunc("/api/nextdate", nextDateHandler)
 	mux.HandleFunc("/api/signin", signinHandler)
 	mux.HandleFunc("/api/task", auth(taskHandler))

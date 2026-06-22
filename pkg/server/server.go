@@ -9,14 +9,14 @@ import (
 
 const defaultPort = "7540"
 
-func Start(webDir string) error {
+func Start(webDir string, password string) error {
 	port := os.Getenv("TODO_PORT")
 	if port == "" {
 		port = defaultPort
 	}
 
 	mux := http.NewServeMux()
-	api.Init(mux)
+	api.Init(mux, password)
 	mux.Handle("/", http.FileServer(http.Dir(webDir)))
 
 	return http.ListenAndServe(":"+port, mux)

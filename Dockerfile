@@ -19,6 +19,5 @@ COPY --from=builder /todo-server /app/todo-server
 COPY web /app/web
 
 VOLUME ["/data"]
-EXPOSE 7540
 
 ENTRYPOINT ["/app/todo-server"]

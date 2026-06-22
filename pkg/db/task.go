@@ -7,6 +7,7 @@ import (
 
 const (
 	dateFormat       = "20060102"
+	defaultTaskLimit = 50
 	searchDateFormat = "02.01.2006"
 )
 
@@ -109,7 +110,7 @@ func DeleteTask(id string) error {
 
 func Tasks(limit int) ([]*Task, error) {
 	if limit <= 0 {
-		limit = 50
+		limit = defaultTaskLimit
 	}
 
 	return selectTasks(`
@@ -122,7 +123,7 @@ func Tasks(limit int) ([]*Task, error) {
 
 func SearchTasks(search string, limit int) ([]*Task, error) {
 	if limit <= 0 {
-		limit = 50
+		limit = defaultTaskLimit
 	}
 
 	if date, err := time.Parse(searchDateFormat, search); err == nil {
@@ -161,5 +162,9 @@ func selectTasks(query string, args ...any) ([]*Task, error) {
 		tasks = append(tasks, &task)
 	}
 
-	return tasks, rows.Err()
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+
+	return tasks, nil
 }

@@ -8,12 +8,13 @@ import (
 	"encoding/json"
 	"errors"
 	"net/http"
-	"os"
 	"strings"
 	"time"
 )
 
 const tokenTTL = 8 * time.Hour
+
+var authPassword string
 
 type signinRequest struct {
 	Password string `json:"password"`
@@ -36,7 +37,7 @@ func signinHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	password := os.Getenv("TODO_PASSWORD")
+	password := authPassword
 	if password == "" || req.Password != password {
 		writeError(w, http.StatusUnauthorized, errors.New("invalid password"))
 		return
@@ -53,7 +54,7 @@ func signinHandler(w http.ResponseWriter, r *http.Request) {
 
 func auth(next http.HandlerFunc) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
-		password := os.Getenv("TODO_PASSWORD")
+		password := authPassword
 		if password == "" {
 			next(w, r)
 			return

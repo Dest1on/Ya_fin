@@ -7,6 +7,8 @@ import (
 	"go_final_project/pkg/db"
 )
 
+const tasksLimit = 50
+
 type TasksResp struct {
 	Tasks []*db.Task `json:"tasks"`
 }
@@ -24,9 +26,9 @@ func tasksHandler(w http.ResponseWriter, r *http.Request) {
 		err   error
 	)
 	if search == "" {
-		tasks, err = db.Tasks(50)
+		tasks, err = db.Tasks(tasksLimit)
 	} else {
-		tasks, err = db.SearchTasks(search, 50)
+		tasks, err = db.SearchTasks(search, tasksLimit)
 	}
 	if err != nil {
 		writeError(w, http.StatusInternalServerError, err)
